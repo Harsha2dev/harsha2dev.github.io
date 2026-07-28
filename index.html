@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harsha M N — DevOps Engineer</title>
+<meta name="description" content="Harsha M N — DevOps Engineer. AWS, Terraform, CI/CD, Kubernetes." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1420;
+    --panel:#101B2D;
+    --panel-2:#0D1826;
+    --border:#1E2D42;
+    --text:#E7ECF3;
+    --muted:#8C9BB5;
+    --teal:#45D6B5;
+    --amber:#F2A33C;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* Status bar */
+  .statusbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,20,32,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+  }
+  .statusbar .left{display:flex; align-items:center; gap:10px; color:var(--teal);}
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 0 rgba(69,214,181,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(69,214,181,0.55);}
+    70%{box-shadow:0 0 0 8px rgba(69,214,181,0);}
+    100%{box-shadow:0 0 0 0 rgba(69,214,181,0);}
+  }
+  .statusbar .right{color:var(--muted); display:flex; gap:18px;}
+  .statusbar .right a{text-decoration:none; color:var(--muted); transition:color .2s;}
+  .statusbar .right a:hover{color:var(--text);}
+  @media (max-width:640px){ .statusbar .right{display:none;} }
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+  /* Hero */
+  .hero{padding:72px 0 40px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--teal); font-size:13px; letter-spacing:.04em;
+    margin:0 0 14px;
+  }
+  h1{
+    font-size:44px; margin:0 0 10px; font-weight:700; letter-spacing:-0.01em;
+  }
+  .role{color:var(--muted); font-size:19px; margin:0 0 28px;}
+  .hero-meta{color:var(--muted); font-size:14px; font-family:'JetBrains Mono',monospace;}
+
+  /* Metric strip - the signature element */
+  .metrics{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin:32px 0 8px;
+  }
+  .metric{
+    background:var(--panel);
+    padding:22px 20px;
+  }
+  .metric .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:30px; font-weight:700; color:var(--teal);
+  }
+  .metric .label{color:var(--muted); font-size:12.5px; margin-top:4px;}
+  @media (max-width:640px){
+    .metrics{grid-template-columns:1fr;}
+    h1{font-size:32px;}
+  }
+
+  /* Section framing - terminal command labels */
+  section{padding:44px 0; border-top:1px solid var(--border);}
+  .cmd{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--amber);
+    font-size:14px;
+    margin:0 0 22px;
+  }
+  .cmd::before{content:"$ "; color:var(--muted);}
+  h2{font-size:22px; margin:0 0 6px;}
+
+  .summary-text{color:var(--muted); font-size:15.5px; max-width:70ch;}
+
+  /* Experience */
+  .job-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .job-title{font-weight:600; font-size:16.5px;}
+  .job-sub{color:var(--muted); font-size:13.5px;}
+  .job-dates{font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:13px;}
+  ul.duties{margin:0; padding-left:0; list-style:none;}
+  ul.duties li{
+    position:relative; padding-left:22px; margin-bottom:11px;
+    color:#C9D3E1; font-size:14.5px;
+  }
+  ul.duties li::before{
+    content:"›"; position:absolute; left:0; color:var(--teal); font-family:'JetBrains Mono',monospace; font-weight:700;
+  }
+
+  /* Skills as a stack list */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 32px;}
+  @media (max-width:640px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-row{border-bottom:1px dashed var(--border); padding-bottom:10px;}
+  .skill-cat{
+    font-family:'JetBrains Mono',monospace; color:var(--teal); font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.05em; margin-bottom:4px;
+  }
+  .skill-vals{color:var(--muted); font-size:14px;}
+
+  /* Certifications */
+  .cert-list{display:flex; flex-direction:column; gap:12px;}
+  .cert{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:14px 18px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .cert-name{font-size:14.5px; font-weight:500;}
+  .cert-date{font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:12.5px;}
+
+  /* Projects note */
+  .note-card{
+    background:var(--panel-2); border:1px dashed var(--border); border-radius:var(--radius);
+    padding:20px; color:var(--muted); font-size:14px;
+  }
+
+  /* Project cards */
+  .project-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:18px;
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;
+    margin-bottom:6px;
+  }
+  .project-title{font-size:16.5px; font-weight:600;}
+  .project-badge{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em;
+    color:var(--amber); border:1px solid var(--amber); border-radius:20px;
+    padding:3px 10px; white-space:nowrap; text-transform:uppercase;
+  }
+  .project-desc{color:var(--muted); font-size:14px; margin:2px 0 14px;}
+  .project-tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    background:var(--panel-2); border:1px solid var(--border); color:var(--teal);
+    padding:3px 9px; border-radius:5px;
+  }
+  ul.project-highlights{margin:0; padding-left:0; list-style:none;}
+  ul.project-highlights li{
+    position:relative; padding-left:22px; margin-bottom:9px;
+    color:#C9D3E1; font-size:14px;
+  }
+  ul.project-highlights li::before{
+    content:"›"; position:absolute; left:0; color:var(--teal); font-family:'JetBrains Mono',monospace; font-weight:700;
+  }
+  .project-note{
+    color:var(--muted); font-size:12.5px; font-family:'JetBrains Mono',monospace;
+    margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);
+  }
+
+  /* Contact - terminal CTA */
+  .contact-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px; font-family:'JetBrains Mono',monospace;
+  }
+  .contact-line{margin-bottom:10px; font-size:14.5px;}
+  .contact-line .k{color:var(--amber);}
+  .contact-line a{text-decoration:none; color:var(--text); border-bottom:1px solid var(--border);}
+  .contact-line a:hover{border-color:var(--teal); color:var(--teal);}
+
+  footer{
+    padding:30px 24px 50px; text-align:center; color:var(--muted); font-size:12.5px;
+    font-family:'JetBrains Mono',monospace;
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="left"><span class="dot"></span><span>SYSTEM STATUS: AVAILABLE FOR HIRE</span></div>
+    <div class="right">
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#certifications">certs</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow mono">~/harsha-m-n</p>
+      <h1>Harsha M N</h1>
+      <p class="role">DevOps Engineer — AWS · Terraform · CI/CD · Kubernetes</p>
+      <p class="hero-meta">Bengaluru, India &nbsp;|&nbsp; gharsha969@gmail.com &nbsp;|&nbsp; +91 98446 01242</p>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="num">2 yrs</div>
+          <div class="label">AWS &amp; DevOps experience</div>
+        </div>
+        <div class="metric">
+          <div class="num">99%+</div>
+          <div class="label">Infrastructure availability maintained</div>
+        </div>
+        <div class="metric">
+          <div class="num">99.2%</div>
+          <div class="label">Tier 3 issues resolved without escalation</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <p class="cmd">cat summary.md</p>
+      <p class="summary-text">
+        DevOps Engineer with 2 years of experience designing, automating, and managing secure, scalable AWS cloud
+        infrastructure. Skilled in Infrastructure as Code (Terraform, AWS CloudFormation), CI/CD pipeline automation
+        (Jenkins, GitHub, Git), containerization (Docker, Kubernetes), and Linux/Shell/Python scripting. Experienced in
+        monitoring and log analysis using AWS CloudWatch, Splunk, Prometheus, and Grafana; incident response and root
+        cause analysis; cloud security and vulnerability management; and cost optimization.
+      </p>
+    </section>
+
+    <section id="experience">
+      <p class="cmd">kubectl get experience</p>
+      <div class="job-head">
+        <div>
+          <div class="job-title">Project Engineer (DevOps Engineer)</div>
+          <div class="job-sub">Wipro Ltd. — Bengaluru</div>
+        </div>
+        <div class="job-dates">Sep 2024 — Present</div>
+      </div>
+      <ul class="duties">
+        <li>Designed, deployed, and maintained secure, highly available AWS cloud infrastructure using EC2, ECS, VPC, IAM, S3, RDS, Route 53, Lambda, ACM, CloudWatch, and CloudTrail for production workloads.</li>
+        <li>Automated infrastructure provisioning end-to-end using Terraform and AWS CloudFormation (Infrastructure as Code), improving deployment consistency across dev, staging, and production environments.</li>
+        <li>Built and maintained CI/CD pipelines using Jenkins integrated with GitHub and Git, automating build, test, and deployment workflows for multiple application teams.</li>
+        <li>Automated recurring operational tasks using Shell scripting, Python, and YAML, reducing manual effort and improving deployment efficiency.</li>
+        <li>Configured VPC networking components (subnets, route tables, Internet Gateway, NAT Gateway) to support secure, highly available multi-tier AWS environments.</li>
+        <li>Implemented proactive monitoring and log analysis using AWS CloudWatch, Splunk, Prometheus, and Grafana, building dashboards and alerts that helped maintain 99%+ infrastructure availability.</li>
+        <li>Led incident response and root cause analysis for production issues, resolving 99.2% of Tier 3 support cases without escalation to engineering teams.</li>
+        <li>Strengthened cloud security posture through IAM policy reviews, vulnerability assessments, and patch management aligned to AWS best practices.</li>
+        <li>Authored runbooks and deployment documentation in Confluence, improving on-call handoffs and cross-team knowledge sharing.</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <p class="cmd">cat skills.yaml</p>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-cat">Cloud Platform (AWS)</div>
+          <div class="skill-vals">EC2, ECS, S3, VPC, Route 53, IAM, Lambda, RDS, ACM, Secrets Manager, KMS, CloudWatch, CloudTrail</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Infrastructure as Code</div>
+          <div class="skill-vals">Terraform, AWS CloudFormation, Ansible</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">CI/CD &amp; Containers</div>
+          <div class="skill-vals">Jenkins, GitHub, Git, Docker, Kubernetes</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Monitoring &amp; Logging</div>
+          <div class="skill-vals">AWS CloudWatch, Splunk, Prometheus, Grafana</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Scripting &amp; OS</div>
+          <div class="skill-vals">Python, Shell Scripting, YAML, Linux</div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-cat">Practices</div>
+          <div class="skill-vals">Incident Response, Root Cause Analysis, Vulnerability Management, Cost Optimization</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <p class="cmd">aws sts get-certifications</p>
+      <div class="cert-list">
+        <div class="cert">
+          <span class="cert-name">AWS Certified Solutions Architect – Associate</span>
+          <span class="cert-date">Jun 2026</span>
+        </div>
+        <div class="cert">
+          <span class="cert-name">AWS Certified Cloud Practitioner</span>
+          <span class="cert-date">Nov 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <p class="cmd">ls ./projects</p>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Digital Library Application — CI/CD Pipeline</div>
+          <span class="project-badge">Personal Project</span>
+        </div>
+        <p class="project-desc">
+          A Python microservices application (database, auth, book, and borrow services) built with a full CI/CD
+          pipeline for automated, quality-gated container deployment.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Jenkins</span><span class="tag">Docker</span>
+          <span class="tag">Docker Swarm</span><span class="tag">SonarQube</span><span class="tag">Trivy</span>
+          <span class="tag">Docker Hub</span><span class="tag">Microservices</span>
+        </div>
+        <ul class="project-highlights">
+          <li>Built a Jenkins CI/CD pipeline automating build, test, and deployment stages across all microservices.</li>
+          <li>Containerized each microservice with Docker and orchestrated deployment using Docker Swarm.</li>
+          <li>Integrated SonarQube for static code analysis and code quality gates before merge.</li>
+          <li>Integrated Trivy for container image vulnerability scanning ahead of deployment.</li>
+          <li>Versioned and distributed images through Docker Hub as part of the release process.</li>
+        </ul>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">Ledger API — DevSecOps Security Hardening</div>
+          <span class="project-badge">Technical Assignment</span>
+        </div>
+        <p class="project-desc">
+          End-to-end DevSecOps hardening of a vulnerable ledger-api service, covering container security, Kubernetes
+          hardening, GitOps, Zero Trust networking, supply chain security, and application security testing.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Trivy</span><span class="tag">Checkov</span><span class="tag">Gitleaks</span>
+          <span class="tag">Cosign</span><span class="tag">ArgoCD</span><span class="tag">Istio</span>
+          <span class="tag">Kyverno</span><span class="tag">OWASP ZAP</span>
+        </div>
+        <ul class="project-highlights">
+          <li>Hardened the Docker image: non-root execution, read-only root filesystem, dropped Linux capabilities, and a RuntimeDefault seccomp profile.</li>
+          <li>Implemented Kubernetes security controls — namespace isolation, RBAC (Role/RoleBinding), ServiceAccounts, Secrets, NetworkPolicy, resource limits, and liveness/readiness probes.</li>
+          <li>Built a secure CI/CD pipeline in GitHub Actions integrating Trivy, Gitleaks, Checkov, SPDX SBOM generation, and Cosign image signing.</li>
+          <li>Deployed via ArgoCD GitOps with automated sync, self-healing, and drift detection.</li>
+          <li>Implemented Zero Trust networking with Istio service mesh — STRICT mutual TLS and AuthorizationPolicies for service-to-service communication.</li>
+          <li>Ran application security testing: OWASP ZAP scanning, SSRF assessment, YAML deserialization review, and HTTP security header review.</li>
+        </ul>
+        <div class="project-note">// completed as a take-home technical assignment during a job application process</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-title">E-Commerce Application — 3-Tier Deployment on Amazon EKS</div>
+          <span class="project-badge">Personal Project</span>
+        </div>
+        <p class="project-desc">
+          A three-tier e-commerce microservices application provisioned and deployed on AWS EKS with full CI/CD
+          and observability.
+        </p>
+        <div class="project-tags">
+          <span class="tag">AWS EKS</span><span class="tag">Terraform</span><span class="tag">Jenkins</span>
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Prometheus</span>
+          <span class="tag">Grafana</span>
+        </div>
+        <ul class="project-highlights">
+          <li>Provisioned AWS infrastructure (VPC, EKS cluster, and supporting resources) using Terraform.</li>
+          <li>Built Jenkins CI/CD pipelines to automate build, test, and deployment of the application.</li>
+          <li>Containerized services with Docker and deployed them to Kubernetes on Amazon EKS.</li>
+          <li>Implemented monitoring and observability using Prometheus and Grafana dashboards.</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section id="education">
+      <p class="cmd">cat education.txt</p>
+      <div class="job-head">
+        <div>
+          <div class="job-title">Bachelor of Engineering (B.E.)</div>
+          <div class="job-sub">BGS Institute of Technology, Mandya</div>
+        </div>
+        <div class="job-dates">Sep 2018 — Aug 2022</div>
+      </div>
+      <p class="summary-text">CGPA: 8.40 / 10</p>
+    </section>
+
+    <section id="contact">
+      <p class="cmd">whoami --contact</p>
+      <div class="contact-panel">
+        <div class="contact-line"><span class="k">email</span> &nbsp;→ <a href="mailto:gharsha969@gmail.com">gharsha969@gmail.com</a></div>
+        <div class="contact-line"><span class="k">phone</span> &nbsp;→ <a href="tel:+919844601242">+91 98446 01242</a></div>
+        <div class="contact-line"><span class="k">location</span> → Bengaluru, India</div>
+        <div class="contact-line"><span class="k">linkedin</span> → <a href="https://www.linkedin.com/in/harsha-m-n-/" target="_blank">linkedin.com/in/harsha-m-n-</a></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    Built by Harsha M N &nbsp;·&nbsp; Last deployed: <span id="date"></span>
+  </footer>
+
+  <script>
+    document.getElementById('date').textContent = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long' });
+  </script>
+
+</body>
+</html>
